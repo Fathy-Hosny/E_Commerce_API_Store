@@ -7,6 +7,7 @@ namespace E_Commerce.Domain.Entities.Products
 {
     public class Product : BaseEntity<int>
     {
+
         public string Name { get; set; }
         public string Description { get; set; }
         public string PictureUrl { get; set; }

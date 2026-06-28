@@ -11,4 +11,8 @@
     <ProjectReference Include="..\E_Commerce.Domain\E_Commerce.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Services\Classes\" />
+  </ItemGroup>
+
 </Project>

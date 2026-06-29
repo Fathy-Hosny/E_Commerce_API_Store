@@ -15,7 +15,9 @@ namespace E_Commerce.Application.MappingProfiles.Products
             CreateMap<ProductType, TypDto>();
             CreateMap<Product, ProductDto>()
                 .ForMember(D => D.ProductBrand, O => O.MapFrom(S => S.Brand.Name))
-                .ForMember(D => D.ProductType, O => O.MapFrom(S => S.Type.Name));
+                .ForMember(D => D.ProductType, O => O.MapFrom(S => S.Type.Name))
+                 //.ForMember(D => D.PictureUrl, O => O.MapFrom(S => $"/{S.PictureUrl}"))
+                 .ForMember(D => D.PictureUrl, O => O.MapFrom<PictureUrlResolver>());
         }
     }
 }

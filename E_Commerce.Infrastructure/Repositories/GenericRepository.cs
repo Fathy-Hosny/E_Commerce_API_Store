@@ -16,17 +16,13 @@ namespace E_Commerce.Infrastructure.Repositories
         public async Task<TEntity?> GetByIdAsync(TKey id, CancellationToken ct = default)
        => await context.Set< TEntity >().FindAsync(id, ct);
 
-        public async Task Add(TEntity entity)
+        public void Add(TEntity entity)
         =>  context.Set<TEntity>().Add(entity);
         public void Update(TEntity entity)
         => context.Set<TEntity>().Update(entity);
         public void Delete(TEntity entity)
         => context.Set<TEntity>().Remove(entity);
 
-       
-
-     
-
-       
+      
     }
 }

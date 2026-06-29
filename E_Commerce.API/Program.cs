@@ -1,5 +1,6 @@
 
 using E_Commerce.API.Extensions;
+using E_Commerce.Application;
 using E_Commerce.Domain.Contracts;
 using E_Commerce.Infrastructure;
 
@@ -18,6 +19,11 @@ namespace E_Commerce.API
             builder.Services.AddOpenApi();
 
             builder.Services.AddInfrastructureServices(builder.Configuration );
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
+            builder.Services.AddApplicationService();
+
 
             var app = builder.Build();
 
@@ -29,6 +35,8 @@ namespace E_Commerce.API
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.UseSwagger();
+                app.UseSwaggerUI();
             }
 
             app.UseHttpsRedirection();

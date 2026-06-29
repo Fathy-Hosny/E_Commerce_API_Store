@@ -11,7 +11,7 @@ namespace E_Commerce.Infrastructure
 {
     public class UnitOfWork(StoreDbContext context) : IUnitOfWork
     {
-        private readonly Dictionary<string, object> _repositories;
+        private readonly Dictionary<string, object> _repositories = [];
         public IGenericRepository<TEntity, TKey> GetRepository<TEntity, TKey>() where TEntity : BaseEntity<TKey>
         {
             var typeName = typeof(TEntity).Name;

@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Text;
 using E_Commerce.Domain.Common;
 using E_Commerce.Domain.Contracts.Repositories;
+using E_Commerce.Domain.Specifications;
 using E_Commerce.Infrastructure.Data;
+using E_Commerce.Infrastructure.Specifications;
 using Microsoft.EntityFrameworkCore;
 
 namespace E_Commerce.Infrastructure.Repositories
@@ -23,6 +25,16 @@ namespace E_Commerce.Infrastructure.Repositories
         public void Delete(TEntity entity)
         => context.Set<TEntity>().Remove(entity);
 
-      
+        public async Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecifications<TEntity, TKey> specs, CancellationToken ct = default)
+            => await SpecificationsEvalautor.CreatQuery(context.Set<TEntity>(), specs).ToListAsync(ct);
+
+        public async Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, TKey> specs, CancellationToken ct = default)
+          => await SpecificationsEvalautor.CreatQuery(context.Set<TEntity>(), specs).FirstOrDefaultAsync(ct);
+
+        public async Task<int> CountAsync(ISpecifications<TEntity, TKey> specs, CancellationToken ct = default)
+
+         => await SpecificationsEvalautor.CreatQuery(context.Set<TEntity>(), specs).CountAsync(ct);
+
+        
     }
 }

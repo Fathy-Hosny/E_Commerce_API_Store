@@ -5,6 +5,7 @@ using AutoMapper;
 using E_Commerce.Application.Common;
 using E_Commerce.Application.DTOs.Products;
 using E_Commerce.Application.Services.Contracts;
+using E_Commerce.Application.Specifications;
 using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities.Products;
 
@@ -21,12 +22,22 @@ namespace E_Commerce.Application.Services.Classes
             return Result<IReadOnlyList<BrandDto>>.Ok(brandDots);
         }
 
-        public async Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(CancellationToken ct = default)
+        public async Task<Result<PaginationResult<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams, CancellationToken ct = default)
         {
-            var Products = await unitOfWork.GetRepository<Product, int>().GetAllAsync(ct);
+            var spacs = new ProductWithBrandAndTypeSpecifications(queryParams);
+
+            var Products = await unitOfWork.GetRepository<Product, int>().GetAllAsync(spacs, ct);
+
             var ProductDots = mapper.Map<IReadOnlyList<ProductDto>>(Products);
 
-            return Result<IReadOnlyList<ProductDto>>.Ok(ProductDots);
+            var countspacs = new ProductCountSpecification(queryParams);
+
+            var totalCount = await unitOfWork.GetRepository<Product, int>().CountAsync(countspacs, ct);
+
+
+            var value = new PaginationResult<ProductDto>(queryParams.PageIndex, queryParams.PageSize, totalCount, ProductDots);
+
+            return Result<PaginationResult<ProductDto>>.Ok(value);
         }
 
         public async Task<Result<IReadOnlyList<TypDto>>> GetAllTypesAsync(CancellationToken ct = default)
@@ -38,8 +49,11 @@ namespace E_Commerce.Application.Services.Classes
         }
 
         public async Task<Result<ProductDto>> GetProductByIdAsync(int id, CancellationToken ct = default)
+
         {
-            var Products = await unitOfWork.GetRepository<Product, int>().GetByIdAsync(id,ct);
+            var spacs = new ProductWithBrandAndTypeSpecifications(id);
+
+            var Products = await unitOfWork.GetRepository<Product, int>().GetByIdAsync(spacs, ct);
             if (Products is null)
                 return Result<ProductDto>.Fail(Error.NotFound("Product.NotFound", $"Product With Id {id} Is NotFound!"));
 

@@ -21,7 +21,6 @@ namespace E_Commerce.API
             builder.Services.AddOpenApi();
 
             builder.Services.AddInfrastructureServices(builder.Configuration );
-            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.AddApplicationService();

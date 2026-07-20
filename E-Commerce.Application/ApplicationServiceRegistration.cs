@@ -16,6 +16,7 @@ namespace E_Commerce.Application
 
             
             services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IBesketService, BesketService>();
 
             return services;
         }
